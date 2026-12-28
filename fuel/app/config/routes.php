@@ -18,6 +18,8 @@ return array(
 
 	'top' => 'top/index',
 
+	'common/directdeposit'         => 'common/directdeposit/index',           // 新規登録画面
+
 	/* 日常生活出費 */
 	'expense/living/create'         => 'expense/living/create/index',           // 新規登録画面
 	'expense/living/edit/:id'       => 'expense/living/edit/index/$1',          // 編集画面

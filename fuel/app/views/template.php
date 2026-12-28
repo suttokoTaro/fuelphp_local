@@ -34,6 +34,12 @@ $menus = [
 				'controller' => 'Controller_Expense',
 				'action' => 'advance',
 			],
+			[
+				'label' => '直接入金記録',
+				'url' => 'common/directdeposit',
+				'controller' => 'Controller_Common_Directdeposit',
+				'action' => 'index',
+			],
 		],
 	],
 	[
