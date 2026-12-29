@@ -1,8 +1,8 @@
 <h2 class="page-title special-page-title">特別支出 一覧</h2>
 
+<!-- 検索エリア -->
 <form method="get" action="">
 	<div class="special-filter-area">
-
 		<div class="filter-item">
 			<label for="year">対象年</label>
 			<select name="year" id="year">
@@ -18,12 +18,8 @@
 			<label for="category_id">カテゴリ</label>
 			<select name="category_id" id="category_id">
 				<option value="all">すべて</option>
-
 				<?php foreach ($categories as $category): ?>
-					<option
-						value="<?= e($category['id']) ?>"
-						<?= (string) $category_id === (string) $category['id'] ? 'selected' : '' ?>
-					>
+					<option value="<?= e($category['id']) ?>" <?= (string) $category_id === (string) $category['id'] ? 'selected' : '' ?>>
 						<?= e($category['name']) ?>
 					</option>
 				<?php endforeach; ?>
@@ -40,23 +36,17 @@
 			</select>
 		</div>
 
-		<button type="submit" class="btn-search">
-			検索
-		</button>
+		<button type="submit" class="btn-search">検索</button>
 
 		<div class="filter-total">
 			<span class="filter-total-label">合計金額</span>
-			<span class="filter-total-amount">
-				¥<?= number_format($total_amount) ?>
-			</span>
+			<span class="filter-total-amount">¥<?= number_format($total_amount) ?></span>
 		</div>
-
 	</div>
 </form>
 
-
+<!-- 一覧エリア -->
 <div class="special-list-wrapper">
-
 	<table class="special-expense-list">
 		<thead>
 			<tr>
@@ -69,88 +59,41 @@
 				<th>操作</th>
 			</tr>
 		</thead>
-
 		<tbody>
 			<?php if (!empty($expenses)): ?>
-
 				<?php foreach ($expenses as $expense): ?>
 					<tr>
-						<td class="number">
-							<?= e($expense['number']) ?>
-						</td>
-
-						<td>
-							<?= e(date('Y/m/d', strtotime($expense['expense_date']))) ?>
-						</td>
-
-						<td class="title">
-							<?= e($expense['title']) ?>
-						</td>
-
-						<td class="amount">
-							¥<?= number_format($expense['amount']) ?>
-						</td>
-
-						<td>
-							<span class="category-badge">
-								<?= e($expense['category_name']) ?>
-							</span>
-						</td>
-
-						<td>
-							<?= Model_Expensesspecialmain::PAID_BY_MAP[$expense['paid_by']] ?>
-						</td>
-
+						<td class="number"><?= e($expense['number']) ?></td>
+						<td><?= e(date('Y/m/d', strtotime($expense['expense_date']))) ?></td>
+						<td class="title"><?= e($expense['title']) ?></td>
+						<td class="amount">¥<?= number_format($expense['amount']) ?></td>
+						<td><span class="category-badge"><?= e($expense['category_name']) ?></span></td>
+						<td><?= Model_Expensesspecialmain::PAID_BY_MAP[$expense['paid_by']] ?></td>
 						<td class="operation">
-							<a
-								href="<?= Uri::create('expense/special/edit/'.$expense['id']) ?>"
-								class="btn-edit"
-							>
-								編集
-							</a>
-
-							<button
-								type="button"
-								class="btn-detail"
-								data-id="<?= $expense['id'] ?>"
-							>
-								詳細
-							</button>
+							<a href="<?= Uri::create('expense/special/edit/'.$expense['id']) ?>" class="btn-edit">編集</a>
+							<button type="button" class="btn-detail" data-id="<?= $expense['id'] ?>">詳細</button>
 						</td>
 					</tr>
 				<?php endforeach; ?>
-
 			<?php else: ?>
-
 				<tr>
-					<td colspan="7" class="empty">
-						該当するデータはありません
-					</td>
+					<td colspan="7" class="empty">該当するデータはありません</td>
 				</tr>
-
 			<?php endif; ?>
 		</tbody>
 	</table>
-
 </div>
 
-
+<!-- モーダルエリア -->
 <div id="detail-modal" class="modal">
 	<div class="modal-overlay"></div>
-
 	<div class="modal-content">
-
 		<div class="modal-header">
 			<h2>特別支出 詳細</h2>
-
-			<button type="button" class="modal-close">
-				×
-			</button>
+			<button type="button" class="modal-close">×</button>
 		</div>
-
 		<div id="detail-modal-body">
 			<!-- Ajaxで取得 -->
 		</div>
-
 	</div>
 </div>
