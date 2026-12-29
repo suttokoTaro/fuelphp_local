@@ -1,7 +1,9 @@
 <h2 class="page-title">日常生活出費 一覧</h2>
 
+<!-- 検索エリア -->
 <form method="get" action="">
 	<div class="filter-area">
+
 		<div class="filter-item">
 			<label for="year">対象年</label>
 			<select name="year" id="year">
@@ -12,6 +14,7 @@
 				<?php endfor; ?>
 			</select>
 		</div>
+
 		<div class="filter-item">
 			<label for="paid_by">立て替え者</label>
 			<select name="paid_by" id="paid_by">
@@ -21,58 +24,58 @@
 				<option value="3" <?= (string) $paid_by === '3' ? 'selected' : '' ?>>まゆ</option>
 			</select>
 		</div>
-		<button type="submit">検索</button>
+
+		<button type="submit" class="btn-search">検索</button>
+
 		<div class="filter-total">
 			<span class="filter-total-label">合計金額</span>
-			<span class="filter-total-amount">
-				¥<?= number_format($total_amount) ?>
-			</span>
+			<span class="filter-total-amount">¥<?= number_format($total_amount) ?></span>
 		</div>
 	</div>
 </form>
 
-<table class="expense-list">
-	<thead>
-		<tr>
-			<th>No.</th>
-			<th>支出日</th>
-			<th>購入先</th>
-			<th>タイトル</th>
-			<th>金額</th>
-			<th>カテゴリ</th>
-			<th>立て替え者</th>
-			<th>操作</th>
-		</tr>
-	</thead>
-	<tbody>
-		<?php if (!empty($expenses)): ?>
-			<?php foreach ($expenses as $expense): ?>
-				<tr>
-					<td><?= e($expense['number']) ?></td>
-					<td><?= e(date('Y/m/d', strtotime($expense['expense_date']))) ?></td>
-					<td><?= e($expense['store_name']) ?></td>
-					<td><?= e($expense['title']) ?></td>
-					<td class="amount">¥<?= number_format($expense['amount']) ?></td>
-					<td><?= e($expense['category_name']) ?></td>
-					<td><?= Model_Expenseslivingmain::PAID_BY_MAP[$expense['paid_by']] ?></td>
-					<td class="operation">
-						<a href="<?= Uri::create('expense/living/edit/'.$expense['id']) ?>" class="btn-edit">編集</a>
-						<button type="button" class="btn-detail" data-id="<?= $expense['id'] ?>">
-							詳細
-						</button>
-					</td>
-				</tr>
-			<?php endforeach; ?>
-		<?php else: ?>
+<!-- 一覧エリア -->
+ <div class="list-wrapper">
+	<table class="expense-list">
+		<thead>
 			<tr>
-				<td colspan="8" class="empty">
-					該当するデータはありません
-				</td>
+				<th>No.</th>
+				<th>支出日</th>
+				<th>購入先</th>
+				<th>タイトル</th>
+				<th>金額</th>
+				<th>カテゴリ</th>
+				<th>立て替え者</th>
+				<th>操作</th>
 			</tr>
-		<?php endif; ?>
-	</tbody>
-</table>
+		</thead>
+		<tbody>
+			<?php if (!empty($expenses)): ?>
+				<?php foreach ($expenses as $expense): ?>
+					<tr>
+						<td class="number"><?= e($expense['number']) ?></td>
+						<td><?= e(date('Y/m/d', strtotime($expense['expense_date']))) ?></td>
+						<td><?= e($expense['store_name']) ?></td>
+						<td><?= e($expense['title']) ?></td>
+						<td class="amount">¥<?= number_format($expense['amount']) ?></td>
+						<td><span class="category-badge"><?= e($expense['category_name']) ?></span></td>
+						<td><?= Model_Expenseslivingmain::PAID_BY_MAP[$expense['paid_by']] ?></td>
+						<td class="operation">
+							<a href="<?= Uri::create('expense/living/edit/'.$expense['id']) ?>" class="btn-edit">編集</a>
+							<button type="button" class="btn-detail" data-id="<?= $expense['id'] ?>">詳細</button>
+						</td>
+					</tr>
+				<?php endforeach; ?>
+			<?php else: ?>
+				<tr>
+					<td colspan="8" class="empty">該当するデータはありません</td>
+				</tr>
+			<?php endif; ?>
+		</tbody>
+	</table>
+</div>
 
+<!-- モーダルエリア -->
 <div id="detail-modal" class="modal">
 	<div class="modal-overlay"></div>
 	<div class="modal-content">

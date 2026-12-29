@@ -1,8 +1,9 @@
-<h2 class="page-title special-page-title">特別支出 一覧</h2>
+<h2 class="page-title">特別支出 一覧</h2>
 
 <!-- 検索エリア -->
 <form method="get" action="">
 	<div class="special-filter-area">
+		
 		<div class="filter-item">
 			<label for="year">対象年</label>
 			<select name="year" id="year">
