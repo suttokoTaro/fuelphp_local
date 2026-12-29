@@ -38,7 +38,7 @@ foreach ($categories as $category) {
 				</th>
 			<?php endforeach; ?>
 
-			<th rowspan="2">総計</th>
+			<th rowspan="2" class="total-cell">総計</th>
 		</tr>
 
 		<tr>

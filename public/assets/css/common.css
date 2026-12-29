@@ -91,6 +91,11 @@ body {
 	background: #ffffff;
 	border-bottom: 1px solid #dfe3e8;
 	box-sizing: border-box;
+
+	/* スクロール時の固定 */
+	position: sticky;
+	top: 0;
+	z-index: 100;
 }
 
 .app-title-link {
@@ -126,6 +131,12 @@ body {
 	background: #ffffff;
 	border-right: 1px solid #dfe3e8;
 	box-sizing: border-box;
+
+	/* スクロール時の固定 */
+	position: sticky;
+	top: 56px;
+	height: calc(100vh - 56px);
+	overflow-y: auto;
 }
 
 .sidebar-nav {

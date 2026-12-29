@@ -79,7 +79,7 @@
 
 /* 1段目 */
 .summary-table thead tr:first-child th {
-	background-color: #e9ecef;
+	background-color: #d6e4f2;
 	padding-top: 8px;
 	padding-bottom: 8px;
 	font-size: 14px;
@@ -87,10 +87,14 @@
 
 /* 2段目 */
 .summary-table thead tr:nth-child(2) th {
-	background-color: #f5f5f5;
+	background-color: #edf3f9;
 	font-size: 12px;
 	padding-top: 6px;
 	padding-bottom: 6px;
+}
+
+.summary-table thead .total-cell {
+	border-left: 2px solid #aaa;
 }
 
 
@@ -100,7 +104,7 @@
 
 .summary-table .month-cell {
 	text-align: center;
-	background-color: #fafafa;
+	background-color: #f2f6fb;
 	font-weight: bold;
 	width: 55px;
 	white-space: nowrap;
@@ -128,7 +132,7 @@
 ============================== */
 
 .summary-table .total-cell {
-	background-color: #f7f7f7;
+	background-color: #eaf1f8;
 	font-weight: bold;
 	border-left: 2px solid #aaa;
 }
@@ -140,7 +144,7 @@
 
 .summary-table .grand-total th,
 .summary-table .grand-total td {
-	background-color: #e9ecef;
+	background-color: #d6e4f2;
 	font-weight: bold;
 	border-top: 2px solid #999;
 }
@@ -150,7 +154,7 @@
 }
 
 .summary-table .grand-total .total-cell {
-	background-color: #dde1e5;
+	background-color: #c6d9ed;
 }
 
 
