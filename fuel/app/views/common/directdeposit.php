@@ -1,9 +1,33 @@
 <!-- 直接入金記録 View -->
 <?php
 	$total_amount = 0;
+	$flash_error = \Session::get_flash('error');
+	$flash_success = \Session::get_flash('success');
 ?>
 
 <h2 class="page-title">直接入金記録</h2>
+
+<?php if ($flash_success): ?>
+	<div class="message message-success">
+		<?= e($flash_success); ?>
+	</div>
+<?php endif; ?>
+<?php if ($flash_error): ?>
+	<div class="message message-error">
+		<?= e($flash_error); ?>
+	</div>
+<?php endif; ?>
+<?php if (!empty($errors)): ?>
+	<div class="message message-error">
+		<div class="message-title">入力内容を確認してください</div>
+		<ul>
+			<?php foreach ($errors as $error): ?>
+				<li><?= e($error); ?></li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+<?php endif; ?>
+
 
 <!-- 登録エリア -->
 <form method="post">
@@ -14,7 +38,7 @@
 		</div>
 		<div class="direct-deposit-field">
 			<label for="year">入金者</label>
-			<select name="depositor_id">
+			<select name="deposited_by">
 				<?php foreach ($depositors as $id => $name): ?>
 					<option value="<?= $id ?>"><?= e($name) ?></option>
 				<?php endforeach; ?>
@@ -64,7 +88,7 @@
 				<?php foreach ($deposits as $deposit): ?>
 					<tr>
 						<td><?= date('Y/m/d', strtotime($deposit['deposit_date'])) ?></td>
-						<td><?= e($depositors[$deposit['depositor_id']] ?? '') ?></td>
+						<td><?= e($depositors[$deposit['deposited_by']] ?? '') ?></td>
 						<td><?= number_format($deposit['amount']) ?>円</td>
 						<td class="operation">
 							<button type="button" class="edit-button">編集</button>

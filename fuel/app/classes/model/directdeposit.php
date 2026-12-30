@@ -19,4 +19,30 @@ class Model_Directdeposit extends \Orm\Model
 		$params = ['year' => $year,];
 		return DB::query($sql)->parameters($params)->execute()->as_array();
 	}
+
+	public static function insert_data($datas)
+	{
+		$sql = 'INSERT INTO '.self::table().' ('.PHP_EOL;
+		$sql .= '	deposited_by,'.PHP_EOL;
+		$sql .= '	deposit_date,'.PHP_EOL;
+		$sql .= '	amount,'.PHP_EOL;
+		$sql .= '	created_at,'.PHP_EOL;
+		$sql .= '	updated_at'.PHP_EOL;
+		$sql .= ') VALUES ('.PHP_EOL;
+		$sql .= '	:deposited_by,'.PHP_EOL;
+		$sql .= '	:deposit_date,'.PHP_EOL;
+		$sql .= '	:amount,'.PHP_EOL;
+		$sql .= '	NOW(),'.PHP_EOL;
+		$sql .= '	NOW()'.PHP_EOL;
+		$sql .= ')';
+		
+		$params = [
+			'deposited_by' => $datas['deposited_by'],
+			'deposit_date' => $datas['deposit_date'],
+			'amount' => $datas['amount'],
+		];
+		// DEBUG::dump(DB::query($sql)->parameters($params)->compile());
+		// exit;
+		DB::query($sql)->parameters($params)->execute();
+	}
 }

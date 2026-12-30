@@ -131,7 +131,7 @@ INSERT INTO `expenses_living_detail_category_mst` (`id`, `category_id`, `name`, 
 
 
 -- 特別支出関連 ------------------------------------------------------------------------------------------------------------------------------
--- 
+-- 「特別支出_カテゴリ」マスタ
 CREATE TABLE `expenses_special_category_mst` (
 	`id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
 	`year` INT(11) NOT NULL,
@@ -147,7 +147,51 @@ COLLATE='utf8mb4_general_ci'
 ENGINE=InnoDB
 ;
 
+CREATE TABLE `expenses_special_main` (
+	`id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`year` INT(11) NOT NULL,
+	`number` INT(11) NOT NULL,
+	`expense_date` DATE NOT NULL,
+	`title` VARCHAR(255) NOT NULL COLLATE 'utf8mb4_general_ci',
+	`amount` INT(11) NOT NULL,
+	`category_id` INT(10) UNSIGNED NOT NULL,
+	`paid_by` VARCHAR(20) NOT NULL COLLATE 'utf8mb4_general_ci',
+	`note` TEXT NULL DEFAULT NULL COLLATE 'utf8mb4_general_ci',
+	`created_at` DATETIME NOT NULL,
+	`updated_at` DATETIME NOT NULL,
+	PRIMARY KEY (`id`) USING BTREE,
+	UNIQUE INDEX `uq_year_number` (`year`, `number`) USING BTREE
+)
+COLLATE='utf8mb4_general_ci'
+ENGINE=InnoDB
+;
 
+CREATE TABLE `expenses_special_sub` (
+	`id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`expenses_special_main_id` INT(10) UNSIGNED NOT NULL,
+	`item_name` VARCHAR(255) NOT NULL COLLATE 'utf8mb4_general_ci',
+	`amount` INT(11) NOT NULL,
+	`sort_order` INT(11) NOT NULL DEFAULT '0',
+	`created_at` DATETIME NOT NULL,
+	`updated_at` DATETIME NOT NULL,
+	PRIMARY KEY (`id`) USING BTREE,
+	INDEX `idx_main_id` (`expenses_special_main_id`) USING BTREE
+)
+COLLATE='utf8mb4_general_ci'
+ENGINE=InnoDB
+;
 
-
+CREATE TABLE `direct_deposit` (
+	`id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`deposited_by` VARCHAR(50) NOT NULL COLLATE 'utf8mb4_general_ci',
+	`deposit_date` DATE NOT NULL,
+	`amount` INT(10) UNSIGNED NOT NULL,
+	`created_at` DATETIME NOT NULL,
+	`updated_at` DATETIME NOT NULL,
+	`deleted_at` DATETIME NULL DEFAULT NULL,
+	PRIMARY KEY (`id`) USING BTREE
+)
+COLLATE='utf8mb4_general_ci'
+ENGINE=InnoDB
+;
 

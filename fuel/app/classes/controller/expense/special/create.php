@@ -84,7 +84,7 @@ class Controller_Expense_Special_Create extends Controller_Base
 					}
 					catch (\Exception $e)
 					{
-						DB::rollback_transaction();
+						\DB::rollback_transaction();
 						\Log::error('特別支出登録エラー: '.$e->getMessage());
 						\Session::set_flash('error','登録に失敗しました。');
 						$this->data['form'] = $form;
