@@ -12,7 +12,7 @@ $(function () {
 		.done(function (html) {
 
 			$('#detail-modal-body').html(html);
-
+			$('#detail-modal').addClass('is-open');
 			$('#detail-modal').fadeIn(150);
 		})
 		.fail(function () {

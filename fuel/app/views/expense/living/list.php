@@ -1,9 +1,9 @@
+<!-- 日常生活出費一覧 View -->
 <h2 class="page-title">日常生活出費 一覧</h2>
 
 <!-- 検索エリア -->
 <form method="get" action="">
 	<div class="filter-area">
-
 		<div class="filter-item">
 			<label for="year">対象年</label>
 			<select name="year" id="year">
