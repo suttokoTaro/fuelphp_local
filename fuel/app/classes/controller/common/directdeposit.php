@@ -170,4 +170,84 @@ class Controller_Common_Directdeposit extends Controller_Base
 		\Response::redirect($redirect_url);
 	}
 
+	/**
+	 * 直接入金記録 更新
+	 *
+	 * @return void
+	 */
+	public function action_edit()
+	{
+		// POST以外のリクエストは許可しない
+		if (\Input::method() !== 'POST')
+		{
+			return \Response::forge('Method Not Allowed', 405);
+		}
+
+		// CSRFチェック
+		if (!\Security::check_token())
+		{
+			\Session::set_flash('error', '不正なリクエストです。');
+			\Response::redirect('common/directdeposit');
+		}
+
+		$form = \Input::post();
+		$id = \Input::post('id');
+		$year = \Input::post('year', date('Y'));
+
+		// リダイレクト先
+		$redirect_url = 'common/directdeposit?year='.(int)$year;
+
+		// 編集対象IDのチェック
+		if (!is_scalar($id) || !ctype_digit((string)$id) || (int)$id <= 0)
+		{
+			\Session::set_flash('error', '編集対象が不正です。');
+			\Response::redirect($redirect_url);
+		}
+
+		// バリデーション
+		$validation = $this->get_validation();
+
+		if (!$validation->run())
+		{
+			\Session::set_flash('error', '入力内容に不備があります。');
+			\Response::redirect($redirect_url);
+		}
+
+		try
+		{
+			\DB::start_transaction();
+
+			$params = [
+				'deposited_by' => $form['deposited_by'],
+				'deposit_date' => $form['deposit_date'],
+				'amount' => $form['amount'],
+			];
+
+			// 更新処理
+			Model_Directdeposit::update_data($id, $params);
+
+			\DB::commit_transaction();
+
+			\Session::set_flash(
+				'success',
+				'直接入金記録を更新しました。'
+			);
+		}
+		catch (\Exception $e)
+		{
+			\DB::rollback_transaction();
+
+			\Log::error(
+				'直接入金記録更新エラー: '.$e->getMessage()
+			);
+
+			\Session::set_flash(
+				'error',
+				'更新に失敗しました。'
+			);
+		}
+
+		\Response::redirect($redirect_url);
+	}
+
 }

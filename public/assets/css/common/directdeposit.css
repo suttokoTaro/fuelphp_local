@@ -200,7 +200,7 @@
    削除確認モーダル
 ======================================== */
 
-.delete-modal {
+.delete-modal, .edit-modal {
 	width: 400px;
 	max-width: calc(100% - 40px);
 	padding: 0;
@@ -213,7 +213,7 @@
 }
 
 /* 背景オーバーレイ */
-.delete-modal::backdrop {
+.delete-modal::backdrop, .edit-modal::backdrop {
 	background: rgba(0, 0, 0, 0.38);
 }
 
@@ -222,7 +222,7 @@
    モーダル ヘッダ
 ======================================== */
 
-.delete-modal-header {
+.delete-modal-header, .edit-modal-header {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -230,7 +230,7 @@
 	border-bottom: 1px solid #e8eaed;
 }
 
-.delete-modal-header h3 {
+.delete-modal-header h3, .edit-modal-header h3 {
 	margin: 0;
 	font-size: 16px;
 	color: #374151;
@@ -255,12 +255,12 @@
    モーダル 本文
 ======================================== */
 
-.delete-modal-body {
+.delete-modal-body, .edit-modal-body {
 	padding: 18px 20px;
 	font-size: 14px;
 }
 
-.delete-modal-body p {
+.delete-modal-body p, .edit-modal-body p {
 	margin: 0 0 14px;
 }
 
@@ -306,7 +306,7 @@
    モーダル フッタ
 ======================================== */
 
-.delete-modal-footer {
+.delete-modal-footer, .edit-modal-footer {
 	display: flex;
 	justify-content: flex-end;
 	gap: 10px;
@@ -354,6 +354,108 @@
 }
 
 .btn-modal-delete:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+
+
+/* ========================================
+   編集モーダル
+======================================== */
+
+.edit-modal-body > p {
+	color: #666;
+	font-size: 13px;
+	margin-bottom: 18px;
+}
+
+
+/* ========================================
+   編集モーダル 入力項目
+======================================== */
+
+.edit-modal-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 16px;
+}
+
+.edit-modal-field:last-child {
+	margin-bottom: 0;
+}
+
+.edit-modal-field label {
+	font-size: 13px;
+	font-weight: bold;
+	color: #555;
+}
+
+.edit-modal-field input,
+.edit-modal-field select {
+	width: 100%;
+	height: 38px;
+	padding: 0 12px;
+	border: 1px solid #d5d9ce;
+	border-radius: 6px;
+	background-color: #fff;
+	color: #333;
+	font-size: 14px;
+	box-sizing: border-box;
+}
+
+.edit-modal-field input:focus,
+.edit-modal-field select:focus {
+	outline: none;
+	border-color: #a3ae75;
+	box-shadow: 0 0 0 3px rgba(141, 155, 63, 0.10);
+}
+
+
+/* 金額入力 */
+
+.edit-modal-amount {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.edit-modal-amount input {
+	flex: 1;
+	min-width: 0;
+	text-align: right;
+}
+
+.edit-modal-amount span {
+	font-size: 13px;
+	color: #666;
+}
+
+
+/* ========================================
+   更新ボタン
+======================================== */
+
+.btn-modal-update {
+	height: 34px;
+	padding: 0 16px;
+	border: 1px solid #88993d;
+	border-radius: 6px;
+	background: #88993d;
+	color: #fff;
+	font-size: 13px;
+	font-weight: bold;
+	cursor: pointer;
+	transition: 0.15s;
+}
+
+.btn-modal-update:hover {
+	background: #788032;
+	border-color: #788032;
+}
+
+.btn-modal-update:disabled {
 	opacity: 0.6;
 	cursor: not-allowed;
 }

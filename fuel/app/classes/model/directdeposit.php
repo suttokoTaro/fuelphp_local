@@ -59,4 +59,29 @@ class Model_Directdeposit extends \Orm\Model
 		];
 		DB::query($sql)->parameters($params)->execute();
 	}
+
+	/**
+	 * 直接入金記録 更新
+	 *
+	 * @param int $id 直接入金記録ID
+	 * @param array $params 更新データ
+	 */
+	public static function update_data($id, $params)
+	{
+		$sql = 'UPDATE '.self::table().PHP_EOL;
+		$sql .= 'SET '.PHP_EOL;
+		$sql .= '	deposited_by = :deposited_by, '.PHP_EOL;
+		$sql .= '	deposit_date = :deposit_date, '.PHP_EOL;
+		$sql .= '	amount = :amount, '.PHP_EOL;
+		$sql .= '	updated_at = NOW() '.PHP_EOL;
+		$sql .= 'WHERE id = :id'.PHP_EOL;
+
+		$params = [
+			'id' => $id,
+			'deposited_by' => $params['deposited_by'],
+			'deposit_date' => $params['deposit_date'],
+			'amount' => $params['amount'],
+		];
+		DB::query($sql)->parameters($params)->execute();
+	}
 }

@@ -1,6 +1,8 @@
 $(function () {
 
-	const modal = $('#delete-modal')[0];
+	const deleteModal = $('#delete-modal')[0];
+	const editModal = $('#edit-modal')[0];
+
 
 	/* ========================================
 	   削除確認モーダル 表示
@@ -10,10 +12,10 @@ $(function () {
 
 		const $row = $(this).closest('tr');
 
-		// 削除対象IDの設定
+		// 削除対象ID
 		$('#delete-id').val($row.attr('data-id'));
 
-		// 削除対象情報の設定
+		// 削除対象情報
 		$('#delete-date').text(
 			$row.find('.deposit-date').text().trim()
 		);
@@ -26,38 +28,76 @@ $(function () {
 			$row.find('.amount').text().trim()
 		);
 
-		// モーダル表示
-		modal.showModal();
+		deleteModal.showModal();
 	});
 
 
 	/* ========================================
-	   削除確認モーダル 閉じる
+	   編集モーダル 表示
+	======================================== */
+
+	$('.direct-deposit-table').on('click', '.btn-edit', function () {
+
+		const $row = $(this).closest('tr');
+
+		// 編集対象ID
+		$('#edit-id').val(
+			$row.attr('data-id')
+		);
+
+		// 現在の登録内容を設定
+		$('#edit-deposit-date').val(
+			$row.attr('data-deposit-date')
+		);
+
+		$('#edit-deposited-by').val(
+			$row.attr('data-deposited-by')
+		);
+
+		$('#edit-amount').val(
+			$row.attr('data-amount')
+		);
+
+		editModal.showModal();
+	});
+
+
+	/* ========================================
+	   モーダル 閉じる（共通）
 	======================================== */
 
 	$('.btn-modal-cancel, .modal-close').on('click', function () {
-		modal.close();
+
+		const modal = $(this).closest('dialog')[0];
+
+		if (modal) {
+			modal.close();
+		}
 	});
 
 
 	/* ========================================
-	   削除処理（二重送信防止）
+	   二重送信防止（共通）
 	======================================== */
 
-	let isSubmitting = false;
+	$('#delete-form, #edit-form').on('submit', function (event) {
 
-	$('#delete-form').on('submit', function (event) {
+		const $form = $(this);
 
-		if (isSubmitting) {
+		if ($form.data('submitting')) {
 			event.preventDefault();
 			return;
 		}
 
-		isSubmitting = true;
+		$form.data('submitting', true);
 
-		$(this).find('.btn-modal-delete')
+		const message = this.id === 'delete-form'
+			? '削除中...'
+			: '更新中...';
+
+		$form.find('button[type="submit"]')
 			.prop('disabled', true)
-			.text('削除中...');
+			.text(message);
 	});
 
 });
