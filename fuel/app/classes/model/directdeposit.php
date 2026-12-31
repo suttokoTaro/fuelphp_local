@@ -41,8 +41,22 @@ class Model_Directdeposit extends \Orm\Model
 			'deposit_date' => $datas['deposit_date'],
 			'amount' => $datas['amount'],
 		];
-		// DEBUG::dump(DB::query($sql)->parameters($params)->compile());
-		// exit;
+		DB::query($sql)->parameters($params)->execute();
+	}
+
+	/**
+	 * 直接入金記録 削除
+	 *
+	 * @param int $id 直接入金記録ID
+	 */
+	public static function delete_data($id)
+	{
+		$sql = 'DELETE FROM '.self::table().PHP_EOL;
+		$sql .= 'WHERE id = :id'.PHP_EOL;
+
+		$params = [
+			'id' => $id,
+		];
 		DB::query($sql)->parameters($params)->execute();
 	}
 }

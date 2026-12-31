@@ -13,6 +13,7 @@ class Controller_Common_Directdeposit extends Controller_Base
 	{
 		parent::before();
 		$this->template->js = [
+			'common/directdeposit.js',
 		];
 		echo \Asset::css('common/directdeposit.css');
 	}
@@ -104,4 +105,69 @@ class Controller_Common_Directdeposit extends Controller_Base
 
 		return $validation;
 	}
+
+	/**
+	 * 直接入金記録 削除
+	 *
+	 * @return void
+	 */
+	public function action_delete()
+	{
+		// POST以外のリクエストは許可しない
+		if (\Input::method() !== 'POST')
+		{
+			return \Response::forge('Method Not Allowed', 405);
+		}
+
+		// CSRFチェック
+		if (!\Security::check_token())
+		{
+			\Session::set_flash('error', '不正なリクエストです。');
+			\Response::redirect('common/directdeposit');
+		}
+
+		$id = \Input::post('id');
+		$year = \Input::post('year', date('Y'));
+
+		// リダイレクト先
+		$redirect_url = 'common/directdeposit?year='.(int)$year;
+
+		// 削除対象IDのチェック
+		if (!is_scalar($id) || !ctype_digit((string)$id) || (int)$id <= 0)
+		{
+			\Session::set_flash('error', '削除対象が不正です。');
+			\Response::redirect($redirect_url);
+		}
+
+		try
+		{
+			\DB::start_transaction();
+
+			// 削除処理
+			Model_Directdeposit::delete_data($id);
+
+			\DB::commit_transaction();
+
+			\Session::set_flash(
+				'success',
+				'直接入金記録を削除しました。'
+			);
+		}
+		catch (\Exception $e)
+		{
+			\DB::rollback_transaction();
+
+			\Log::error(
+				'直接入金記録削除エラー: '.$e->getMessage()
+			);
+
+			\Session::set_flash(
+				'error',
+				'削除に失敗しました。'
+			);
+		}
+
+		\Response::redirect($redirect_url);
+	}
+
 }

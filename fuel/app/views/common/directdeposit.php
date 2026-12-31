@@ -87,8 +87,8 @@
 			<?php if (!empty($deposits)): ?>
 				<?php foreach ($deposits as $deposit): ?>
 					<tr data-id="<?= $deposit['id'] ?>">
-						<td><?= date('Y/m/d', strtotime($deposit['deposit_date'])) ?></td>
-						<td class="title"><?= e($depositors[$deposit['deposited_by']] ?? '') ?></td>
+						<td class="deposit-date"><?= date('Y/m/d', strtotime($deposit['deposit_date'])) ?></td>
+						<td class="deposited-by"><?= e($depositors[$deposit['deposited_by']] ?? '') ?></td>
 						<td class="amount"><?= number_format($deposit['amount']) ?>円</td>
 						<td class="operation">
 							<button type="button" class="btn-edit">編集</button>
@@ -104,3 +104,64 @@
 		</tbody>
 	</table>
 </div>
+
+<!-- 削除確認モーダル -->
+<dialog id="delete-modal" class="delete-modal">
+
+	<form method="post"
+		id="delete-form"
+		action="<?= \Uri::create('common/directdeposit/delete') ?>">
+
+		<?= \Form::csrf() ?>
+
+		<input type="hidden" name="id" id="delete-id">
+		<input type="hidden" name="year" value="<?= e($year) ?>">
+
+		<div class="delete-modal-header">
+			<h3>入金記録の削除</h3>
+			<button type="button"
+				class="modal-close"
+				aria-label="閉じる">×</button>
+		</div>
+
+		<div class="delete-modal-body">
+
+			<p>以下の入金記録を削除しますか？</p>
+
+			<div class="delete-target">
+
+				<div class="delete-target-row">
+					<span>入金日</span>
+					<strong id="delete-date"></strong>
+				</div>
+
+				<div class="delete-target-row">
+					<span>入金者</span>
+					<strong id="delete-deposited-by"></strong>
+				</div>
+
+				<div class="delete-target-row">
+					<span>金額</span>
+					<strong id="delete-amount"></strong>
+				</div>
+
+			</div>
+
+			<p class="delete-warning">
+				※ 削除した記録は元に戻せません。
+			</p>
+
+		</div>
+
+		<div class="delete-modal-footer">
+			<button type="button"
+				class="btn-modal-cancel"
+				autofocus>キャンセル</button>
+
+			<button type="submit"
+				class="btn-modal-delete">削除する</button>
+		</div>
+
+	</form>
+
+</dialog>

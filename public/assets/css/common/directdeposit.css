@@ -194,3 +194,166 @@
 .btn-delete:hover {
 	background: #f6f8ed;
 }
+
+
+/* ========================================
+   削除確認モーダル
+======================================== */
+
+.delete-modal {
+	width: 400px;
+	max-width: calc(100% - 40px);
+	padding: 0;
+	border: 1px solid #e0e3e7;
+	border-radius: 12px;
+	background: #fff;
+	color: #333;
+	box-sizing: border-box;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+/* 背景オーバーレイ */
+.delete-modal::backdrop {
+	background: rgba(0, 0, 0, 0.38);
+}
+
+
+/* ========================================
+   モーダル ヘッダ
+======================================== */
+
+.delete-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 20px;
+	border-bottom: 1px solid #e8eaed;
+}
+
+.delete-modal-header h3 {
+	margin: 0;
+	font-size: 16px;
+	color: #374151;
+}
+
+.modal-close {
+	padding: 0 4px;
+	border: none;
+	background: transparent;
+	color: #999;
+	font-size: 24px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.modal-close:hover {
+	color: #333;
+}
+
+
+/* ========================================
+   モーダル 本文
+======================================== */
+
+.delete-modal-body {
+	padding: 18px 20px;
+	font-size: 14px;
+}
+
+.delete-modal-body p {
+	margin: 0 0 14px;
+}
+
+
+/* 削除対象情報 */
+
+.delete-target {
+	padding: 12px 14px;
+	border: 1px solid #e5e7eb;
+	border-radius: 7px;
+	background: #f8f9fa;
+}
+
+.delete-target-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 6px 0;
+	font-size: 13px;
+}
+
+.delete-target-row span {
+	color: #6b7280;
+}
+
+.delete-target-row strong {
+	color: #374151;
+	font-variant-numeric: tabular-nums;
+}
+
+
+/* 注意文言 */
+
+.delete-modal-body .delete-warning {
+	margin: 12px 0 0;
+	color: #b45353;
+	font-size: 12px;
+}
+
+
+/* ========================================
+   モーダル フッタ
+======================================== */
+
+.delete-modal-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	padding: 14px 20px;
+	border-top: 1px solid #e8eaed;
+	background: #fafafa;
+}
+
+.btn-modal-cancel,
+.btn-modal-delete {
+	height: 34px;
+	padding: 0 16px;
+	border-radius: 6px;
+	font-size: 13px;
+	font-weight: bold;
+	cursor: pointer;
+	transition: 0.15s;
+}
+
+
+/* キャンセル */
+
+.btn-modal-cancel {
+	border: 1px solid #d1d5db;
+	background: #fff;
+	color: #555;
+}
+
+.btn-modal-cancel:hover {
+	background: #f0f1f3;
+}
+
+
+/* 削除確定 */
+
+.btn-modal-delete {
+	border: 1px solid #c25454;
+	background: #c25454;
+	color: #fff;
+}
+
+.btn-modal-delete:hover {
+	background: #ac4444;
+	border-color: #ac4444;
+}
+
+.btn-modal-delete:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
