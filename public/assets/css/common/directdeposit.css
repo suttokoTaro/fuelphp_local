@@ -44,6 +44,10 @@
 /* ========================================
    登録エリア
 ======================================== */
+.direct-deposit-form {
+	width: 70%;
+}
+
 .direct-deposit-card {
 	display: flex;
 	align-items: flex-end;
@@ -120,23 +124,25 @@
 	font-weight: bold;
 }
 .direct-deposit-table {
-	width: 100%;
+	width: 70%;
 	border-collapse: collapse;
 	border: 1px solid #e8e8dc;
 	font-size: 13px;
 	margin-top: 20px;
+	text-align: center;
 }
 .direct-deposit-table th {
 	padding: 7px 10px;
 	background: #f4f5ea;
 	border-bottom: 1px solid #dee2cf;
 	color: #646a41;
-	text-align: left;
+	text-align: center;
 }
 .direct-deposit-table td {
 	padding: 7px 10px;
 	border-bottom: 1px solid #f1f1ed;
 	background-color: #fff;
+	height: 45px;
 }
 .direct-deposit-table tbody tr:last-child td {
 	border-bottom: none;
@@ -145,10 +151,46 @@
 	width: 140px;
 	color: #706f2e;
 	font-weight: bold;
-	text-align: right;
+	text-align: center;
 }
 .direct-deposit-table .empty {
 	padding: 20px;
 	color: #999;
 	text-align: center;
+}
+
+.btn-edit,
+.btn-delete {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 28px;
+	padding: 0 11px;
+	border-radius: 5px;
+	font-size: 12px;
+	font-weight: bold;
+	text-decoration: none;
+	cursor: pointer;
+	transition: 0.15s;
+}
+
+/* 編集 */
+.btn-edit {
+	background: #8d9b3f;
+	border: 1px solid #8a9b3f;
+	color: #fff;
+}
+.btn-edit:hover {
+	background: #7b8032;
+}
+
+/* 削除 */
+.btn-delete {
+	margin-left: 4px;
+	background: #fff;
+	border: 1px solid #a3ae75;
+	color: #6d763b;
+}
+.btn-delete:hover {
+	background: #f6f8ed;
 }

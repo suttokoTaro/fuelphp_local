@@ -30,7 +30,7 @@
 
 
 <!-- 登録エリア -->
-<form method="post">
+<form method="post" class="direct-deposit-form">
 	<div class="direct-deposit-card">
 		<div class="direct-deposit-field">
 			<label>入金日</label>
@@ -86,13 +86,13 @@
 		<tbody>
 			<?php if (!empty($deposits)): ?>
 				<?php foreach ($deposits as $deposit): ?>
-					<tr>
+					<tr data-id="<?= $deposit['id'] ?>">
 						<td><?= date('Y/m/d', strtotime($deposit['deposit_date'])) ?></td>
-						<td><?= e($depositors[$deposit['deposited_by']] ?? '') ?></td>
-						<td><?= number_format($deposit['amount']) ?>円</td>
+						<td class="title"><?= e($depositors[$deposit['deposited_by']] ?? '') ?></td>
+						<td class="amount"><?= number_format($deposit['amount']) ?>円</td>
 						<td class="operation">
-							<button type="button" class="edit-button">編集</button>
-							<button type="button" class="delete-button">削除</button>
+							<button type="button" class="btn-edit">編集</button>
+							<button type="button" class="btn-delete">削除</button>
 						</td>
 					</tr>
 				<?php endforeach; ?>
