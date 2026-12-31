@@ -1,6 +1,10 @@
 <!-- 直接入金記録 View -->
 <?php
 	$total_amount = 0;
+	foreach ($deposits as $deposit)
+	{
+		$total_amount += $deposit['amount'];
+	}
 	$flash_error = \Session::get_flash('error');
 	$flash_success = \Session::get_flash('success');
 ?>
